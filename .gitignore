@@ -1,0 +1,17 @@
+# Your private details. These must never be committed.
+config/*.yaml
+!config/*.example.yaml
+templates/*.md
+!templates/*.example.md
+assets/
+*.pdf
+*.docx
+extension/answers.js
+extension/resume.pdf
+data/
+.env
+.claude/settings.local.json
+
+__pycache__/
+.pytest_cache/
+.venv/

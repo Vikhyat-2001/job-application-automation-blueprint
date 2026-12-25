@@ -1,0 +1,11 @@
+[data-job-fill="filled"] { outline: 2px solid #2e7d32 !important; }
+[data-job-fill="left"] { outline: 2px dashed #b45309 !important; }
+#job-fill-panel {
+  position: fixed; right: 16px; bottom: 16px; z-index: 2147483647; box-sizing: border-box;
+  width: min(380px, calc(100vw - 32px)); max-height: 60vh; overflow: auto; padding: 16px;
+  background: #fff; color: #1b1b1b; border: 1px solid #888; border-radius: 8px;
+  font: 14px/1.45 system-ui, sans-serif; overflow-wrap: anywhere;
+}
+#job-fill-panel h2 { font-size: 15px; margin: 8px 0 4px; }
+#job-fill-panel ul { margin: 0; padding-left: 18px; }
+#job-fill-panel button { float: right; }

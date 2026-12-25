@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Practice application form</title>
+<form id="f">
+  <label>First name <input id="first"></label>
+  <label>Email <input id="email" type="email" value="already@example.com"></label>
+  <label>Country <select id="country"><option value="">Choose</option><option>Japan</option><option>Exampleland</option></select></label>
+  <label>Gender <select id="gender"><option value="">Choose</option><option>Female</option><option>Male</option></select></label>
+  <fieldset><legend>Will you require sponsorship?</legend>
+    <label><input type="radio" name="s" id="sy">Yes</label><label><input type="radio" name="s" id="sn">No</label></fieldset>
+  <fieldset><legend>I certify that this is true and complete</legend><label><input type="checkbox" id="cert">Yes</label></fieldset>
+  <label>Favourite colour <input id="unknown"></label>
+  <label>Password <input id="pw" type="password"></label>
+  <div data-automation-id="beecatcher"><label>First name <input id="trap"></label></div>
+  <div data-automation-id="formField-degree"><label>Degree</label>
+    <button type="button" id="degree" aria-haspopup="listbox" aria-label="Degree Select One">Select One</button></div>
+  <button id="plain">Yes</button><button type="button" id="next">Save and Continue</button>
+  <button type="submit" id="send">Submit application</button>
+</form>
+<script>
+  window.sent = 0; window.moved = 0;
+  f.addEventListener("submit", (e) => { e.preventDefault(); window.sent++; });
+  document.getElementById("next").onclick = () => window.moved++;
+  degree.onclick = () => {
+    const list = document.createElement("ul"); list.setAttribute("role", "listbox");
+    for (const name of ["Associate", "Master of Science"]) {
+      const li = document.createElement("li"); li.setAttribute("role", "option"); li.textContent = name;
+      li.onclick = () => { degree.textContent = name; list.remove(); };
+      list.append(li);
+    }
+    document.body.append(list);
+  };
+</script>

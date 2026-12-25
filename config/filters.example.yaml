@@ -1,0 +1,13 @@
+# Copy to config/filters.yaml. Decides which postings reach your list.
+titles:
+  include: ["[FILL IN: a job title you want, for example data analyst]"]
+  exclude: ["senior", "staff", "principal", "director", "manager", "intern"]
+locations:
+  # A posting is kept if its location contains one of these, or names no location.
+  include: ["[FILL IN: a city, state or country]", "remote"]
+  exclude: []
+# Postings older than this are dropped. A posting with no date is kept:
+# a missing date does not prove that the posting is old.
+max_age_days: 14
+# Flagged as a stretch, not dropped, when the description asks for more.
+years_of_experience: "[FILL IN: a whole number]"

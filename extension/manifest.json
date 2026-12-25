@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Job Application Autofill (blueprint)",
+  "version": "1.0.0",
+  "description": "Fills job application fields from your own saved answers. Never submits.",
+  "permissions": ["activeTab"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.myworkdayjobs.com/*",
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*"
+      ],
+      "js": ["answers.js", "core.js", "fill.js"],
+      "css": ["fill.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["resume.pdf"],
+      "matches": [
+        "https://*.myworkdayjobs.com/*",
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*"
+      ]
+    }
+  ],
+  "action": { "default_title": "Fill this page from my saved answers" },
+  "background": { "service_worker": "background.js" }
+}

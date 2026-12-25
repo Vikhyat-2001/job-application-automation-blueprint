@@ -1,0 +1,11 @@
+# Copy to config/boards.yaml, or let `python -m jobagent harvest` find boards.
+# The token is the part of the careers page address that names the company:
+#   greenhouse  boards.greenhouse.io/TOKEN
+#   lever       jobs.lever.co/TOKEN
+#   ashby       jobs.ashbyhq.com/TOKEN
+#   workday     TENANT.wdN.myworkdayjobs.com/SITE  ->  "TENANT.wdN/SITE"
+boards:
+  - {platform: greenhouse, token: gitlab}
+  - {platform: lever, token: palantir}
+  - {platform: ashby, token: ramp}
+  - {platform: workday, token: nvidia.wd5/NVIDIAExternalCareerSite}

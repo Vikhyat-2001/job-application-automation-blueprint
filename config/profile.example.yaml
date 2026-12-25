@@ -1,0 +1,22 @@
+# Copy to config/profile.yaml and replace every [FILL IN: ...].
+# config/profile.yaml is ignored by git, so your details stay on your computer.
+identity:
+  first_name: "[FILL IN: legal first name]"
+  last_name: "[FILL IN: legal last name]"
+  email: "[FILL IN: email for applications]"
+  phone: "[FILL IN: phone number]"
+  linkedin: "[FILL IN: LinkedIn URL, or leave empty]"
+  website: "[FILL IN: portfolio or GitHub URL, or leave empty]"
+address:
+  street: "[FILL IN: street address]"
+  city: "[FILL IN: city]"
+  state: "[FILL IN: state or region]"
+  postal_code: "[FILL IN: postal code]"
+  country: "[FILL IN: country, spelled as forms spell it]"
+education:
+  school: "[FILL IN: most recent school]"
+  degree: "[FILL IN: degree, for example Master of Science]"
+  field_of_study: "[FILL IN: field of study]"
+experience:
+  current_title: "[FILL IN: current or latest job title]"
+  current_employer: "[FILL IN: current or latest employer]"

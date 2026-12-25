@@ -1,0 +1,64 @@
+# Copy to config/answers.yaml and replace every [FILL IN: ...].
+#
+# How matching works: the question on the form is lower-cased and stripped of
+# punctuation, then compared with every phrase under `match`. The LONGEST phrase
+# that appears wins, so "require sponsorship" beats "authorized to work" when a
+# question contains both. Anything with no match is left for you.
+#
+# `options` lists other ways a form may word the same answer, best first.
+answers:
+  - key: work_authorization
+    match: ["authorized to work", "legally authorized", "eligible to work"]
+    value: "[FILL IN: Yes or No]"
+  - key: sponsorship
+    match: ["require sponsorship", "need sponsorship", "sponsorship for employment visa", "require visa sponsorship", "now or in the future require"]
+    value: "[FILL IN: Yes or No]"
+  - key: over_18
+    match: ["at least 18", "18 years of age"]
+    value: "[FILL IN: Yes or No]"
+  - key: relocate
+    match: ["willing to relocate", "open to relocation"]
+    value: "[FILL IN: Yes or No]"
+  - key: salary
+    match: ["salary expectation", "desired salary", "compensation expectation"]
+    value: "[FILL IN: number, range or 'Negotiable']"
+  - key: start_date
+    match: ["available to start", "earliest start date", "notice period"]
+    value: "[FILL IN: for example 'Two weeks after an offer']"
+  - key: how_heard
+    match: ["how did you hear", "how did you learn about"]
+    value: "Company website"
+    options: ["Career site", "Corporate website", "Other"]
+  # Voluntary questions. Declining is always a valid answer.
+  - key: gender
+    match: ["gender"]
+    value: "[FILL IN: your answer, or 'Decline to self-identify']"
+    options: ["I do not wish to answer", "Prefer not to say", "Decline to answer"]
+  - key: ethnicity
+    match: ["race", "ethnicity", "hispanic or latino"]
+    value: "[FILL IN: your answer, or 'Decline to self-identify']"
+    options: ["I do not wish to answer", "Prefer not to say", "Decline to answer"]
+  - key: veteran
+    match: ["veteran status", "protected veteran"]
+    value: "[FILL IN: your answer, or 'I do not wish to answer']"
+    options: ["Decline to self-identify", "Prefer not to say"]
+  - key: disability
+    match: ["disability status", "have a disability"]
+    value: "[FILL IN: your answer, or 'I do not want to answer']"
+    options: ["I do not wish to answer", "Decline to self-identify"]
+
+# Never filled, whatever else matches. A person has to read and answer these.
+human_only:
+  - "i certify"
+  - "i acknowledge"
+  - "i agree"
+  - "arbitration"
+  - "signature"
+  - "true and complete"
+  - "why do you want"
+  - "why are you interested"
+  - "tell us about"
+  - "describe a time"
+  - "cover letter"
+  - "verification code"
+  - "password"
